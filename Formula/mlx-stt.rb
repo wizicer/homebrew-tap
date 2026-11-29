@@ -1,16 +1,16 @@
 class MlxStt < Formula
   desc "Local Chinese speech-to-text CLI powered by MLX and Qwen3-ASR"
   homepage "https://github.com/wizicer/mlx-stt"
-  version "0.2.0"
+  version "0.2.1"
 
   on_tahoe :or_newer do
-    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.0/mlx-stt-0.2.0-macos26-arm64.tar.gz"
-    sha256 "3129da62977e405196c073b3db22a0da216ed20e077bee1da747a0b1729f360d"
+    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.1/mlx-stt-0.2.1-macos26-arm64.tar.gz"
+    sha256 "e3f6cf65edd5ea8e269730d34751f865b5f81f1eda803c14913aec3aab036a85"
   end
 
   on_sequoia do
-    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.0/mlx-stt-0.2.0-macos15-arm64.tar.gz"
-    sha256 "5fddb45b7be70fd12bf4950ac9096332047307e23f05f03761f9287cb5c7c701"
+    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.1/mlx-stt-0.2.1-macos15-arm64.tar.gz"
+    sha256 "d82cf0f6bb092fe63dfa1a725718757c4352d195914f9ed3cfe27a83adeab45e"
   end
 
   license "MIT"

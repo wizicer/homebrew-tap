@@ -17,11 +17,20 @@ class UpdateAmFormulaTest(unittest.TestCase):
         rendered = MODULE.update_formula(
             source, "v1.2.3", "example/project", {"arm64": "a" * 64, "amd64": "b" * 64},
         )
-        self.assertIn('version "1.2.3"', rendered)
+        self.assertNotIn('  version ', rendered)
         for architecture, digest in (("arm64", "a"), ("amd64", "b")):
             self.assertIn("/v1.2.3/am_darwin_{}.tar.gz".format(architecture), rendered)
             self.assertIn('sha256 "' + digest * 64 + '"', rendered)
         self.assertEqual(source.split("  def install", 1)[1], rendered.split("  def install", 1)[1])
+
+    def test_custom_url_keeps_explicit_version(self):
+        source = (ROOT / "Formula" / "am.rb").read_text()
+        rendered = MODULE.update_formula(
+            source, "1.2.3", "example/project", {"arm64": "a" * 64, "amd64": "b" * 64},
+            "http://127.0.0.1:8080",
+        )
+        self.assertIn('version "1.2.3"', rendered)
+        self.assertIn("http://127.0.0.1:8080/am_darwin_arm64.tar.gz", rendered)
 
     def test_rejects_ruby_interpolation_in_url(self):
         source = (ROOT / "Formula" / "am.rb").read_text()

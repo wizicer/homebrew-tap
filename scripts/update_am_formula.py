@@ -56,18 +56,24 @@ def update_formula(text, version, repository, checksums, base_url=None):
         raise ValueError("invalid version")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
         raise ValueError("repository must be OWNER/REPO")
+    custom_url = base_url is not None
     if base_url is None:
         base_url = "https://github.com/{}/releases/download/v{}".format(repository, version)
     if not re.fullmatch(r"https?://[A-Za-z0-9._:/~-]+", base_url):
         raise ValueError("invalid release asset URL")
     updated = replace_once(text, r'^  homepage ".*"$', '  homepage "https://github.com/{}"'.format(repository))
-    updated = replace_once(updated, r'^  version ".*"$', '  version "{}"'.format(version))
-    for architecture, block in (("arm64", "on_arm"), ("amd64", "on_intel")):
+    updated = re.sub(r'^  version "[^"\n]+"\n', "", updated, flags=re.MULTILINE)
+    if custom_url:
+        updated = replace_once(
+            updated, r'^  homepage ".*"$',
+            '  homepage "https://github.com/{}"\n  version "{}"'.format(repository, version),
+        )
+    for architecture, block in (("arm64", "if Hardware::CPU.arm?"), ("amd64", "else")):
         digest = checksums[architecture]
         if not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise ValueError("invalid sha256 for " + architecture)
-        pattern = r'  {} do\n    url "[^"]+"\n    sha256 "[^"]+"'.format(block)
-        replacement = '  {} do\n    url "{}/{}"\n    sha256 "{}"'.format(
+        pattern = r'  {}\n    url "[^"]+"\n    sha256 "[^"]+"'.format(re.escape(block))
+        replacement = '  {}\n    url "{}/{}"\n    sha256 "{}"'.format(
             block, base_url.rstrip("/"), archive_name(architecture), digest,
         )
         updated = replace_once(updated, pattern, replacement)

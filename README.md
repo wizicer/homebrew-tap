@@ -1,6 +1,8 @@
 # wizicer Homebrew Tap
 
-wizicer 的个人 Homebrew tap，用来分发 macOS 命令行工具和小型应用。当前包含第一个 Formula：[`mlx-stt`](https://github.com/wizicer/mlx-stt)。
+wizicer's personal Homebrew tap for macOS command-line tools and small applications.
+It includes [`mlx-stt`](https://github.com/wizicer/mlx-stt) and
+[`am`](https://github.com/wizicer/agents-management).
 
 [![CI](https://github.com/wizicer/homebrew-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/wizicer/homebrew-tap/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -24,6 +26,39 @@ brew tap wizicer/tap git@github.com:wizicer/homebrew-tap.git
 | Formula | 说明 | 安装 |
 | --- | --- | --- |
 | `mlx-stt` | Apple Silicon 本地中文语音转文字 CLI，基于 MLX、mlx-audio、Qwen3-ASR 与 ForcedAligner | `brew install wizicer/tap/mlx-stt` |
+| `am` | Workspace synchronization and coding-agent session search | `brew install wizicer/tap/am` |
+
+## am: macOS installation
+
+The `am` formula installs prebuilt ARM64 or AMD64 binaries and Bash/Zsh
+completions. No Go toolchain or source checkout is required. Release assets are
+available from [`wizicer/agents-management`](https://github.com/wizicer/agents-management/releases).
+
+```sh
+brew install wizicer/tap/am
+am --version
+```
+
+To update its release version, URLs, and verified checksums:
+
+```sh
+python3 scripts/update_am_formula.py --version 0.2.2 --artifact-dir "$AM_ARTIFACT_DIR"
+```
+
+The artifact directory contains both macOS archives and `checksums.txt` from the
+release. The helper verifies any local archives before updating the manifest.
+
+To validate a locally built snapshot through Homebrew:
+
+```sh
+python3 scripts/local_am_brew_test.py "$AM_ARTIFACT_DIR" --version "$AM_SNAPSHOT_VERSION"
+```
+
+This uses a temporary tap and loopback HTTP server, runs `brew install` and
+`brew test`, then removes the test installation. It refuses to replace an
+existing Homebrew `am` or another executable in its destination. The checked-in
+formula never contains local download URLs. The main project is MIT licensed;
+the release archive and Homebrew installation both include its `LICENSE` file.
 
 ## mlx-stt 快速示例
 

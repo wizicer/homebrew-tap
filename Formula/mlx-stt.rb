@@ -1,22 +1,20 @@
 class MlxStt < Formula
   desc "Local speech-to-text CLI powered by MLX and Qwen3-ASR"
   homepage "https://github.com/wizicer/mlx-stt"
-  version "0.2.3"
-
-  on_tahoe :or_newer do
-    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.3/mlx-stt-0.2.3-macos26-arm64.tar.gz"
-    sha256 "c92d183223d6f489cc068ae32a5d41c41185862008599ba272e6ce4c5997f87c"
-  end
-
-  on_sequoia do
-    url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.3/mlx-stt-0.2.3-macos15-arm64.tar.gz"
-    sha256 "4a5ffd812581617a2f0e2fce6a1f80fbaa8f7ff2032dd7aed1c222f9d2482d01"
-  end
-
   license "MIT"
 
-  depends_on macos: :sequoia
+  on_macos do
+    if MacOS.version >= :tahoe
+      url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.3/mlx-stt-0.2.3-macos26-arm64.tar.gz"
+      sha256 "c92d183223d6f489cc068ae32a5d41c41185862008599ba272e6ce4c5997f87c"
+    elsif MacOS.version == :sequoia
+      url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.3/mlx-stt-0.2.3-macos15-arm64.tar.gz"
+      sha256 "4a5ffd812581617a2f0e2fce6a1f80fbaa8f7ff2032dd7aed1c222f9d2482d01"
+    end
+  end
+
   depends_on arch: :arm64
+  depends_on macos: :sequoia
 
   def install
     libexec.install "mlx-stt"

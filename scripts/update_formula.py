@@ -56,17 +56,27 @@ def update_formula_text(
 
     updated = text
     updated = replace_once(updated, r'^  homepage ".*"$', '  homepage "https://github.com/{}/mlx-stt"'.format(owner), "homepage")
-    updated = replace_once(updated, r'^  version ".*"$', '  version "{}"'.format(version), "version")
+    updated = re.sub(r'^  version "[^"\n]+"\n', "", updated, flags=re.MULTILINE)
+    default_urls = (
+        url_macos15 == release_url(owner, version, "15")
+        and url_macos26 == release_url(owner, version, "26")
+    )
+    if not default_urls:
+        updated = replace_once(
+            updated, r'^  homepage ".*"$',
+            '  homepage "https://github.com/{}/mlx-stt"\n  version "{}"'.format(owner, version),
+            "homepage",
+        )
     updated = replace_once(
         updated,
-        r'(on_tahoe :or_newer do\n    url )"[^"]+"\n    sha256 "[^"]+"',
-        r'\g<1>"{}"\n    sha256 "{}"'.format(url_macos26, sha256_macos26),
+        r'(if MacOS.version >= :tahoe\n      url )"[^"]+"\n      sha256 "[^"]+"',
+        r'\g<1>"{}"\n      sha256 "{}"'.format(url_macos26, sha256_macos26),
         "macOS 26 url/sha256",
     )
     updated = replace_once(
         updated,
-        r'(on_sequoia do\n    url )"[^"]+"\n    sha256 "[^"]+"',
-        r'\g<1>"{}"\n    sha256 "{}"'.format(url_macos15, sha256_macos15),
+        r'(elsif MacOS.version == :sequoia\n      url )"[^"]+"\n      sha256 "[^"]+"',
+        r'\g<1>"{}"\n      sha256 "{}"'.format(url_macos15, sha256_macos15),
         "macOS 15 url/sha256",
     )
     return updated

@@ -47,6 +47,16 @@ class UpdateFormulaTest(unittest.TestCase):
         self.assertIn('url "' + MACOS26_URL + '"', rendered)
         self.assertIn('sha256 "' + MACOS26_DIGEST + '"', rendered)
 
+    def test_release_urls_supply_version_without_redundant_field(self):
+        source = (Path(__file__).resolve().parents[1] / "Formula" / "mlx-stt.rb").read_text()
+        rendered = render(
+            source,
+            url_macos15=update_formula.release_url("ExampleOwner", "0.2.0", "15"),
+            url_macos26=update_formula.release_url("ExampleOwner", "0.2.0", "26"),
+        )
+        self.assertNotIn('  version ', rendered)
+        self.assertEqual(source.split("  def install", 1)[1], rendered.split("  def install", 1)[1])
+
     def test_rejects_invalid_sha256(self):
         source = (Path(__file__).resolve().parents[1] / "Formula" / "mlx-stt.rb").read_text(encoding="utf-8")
         with self.assertRaises(ValueError):

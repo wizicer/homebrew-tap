@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_ANALYTICS: "1"
+
 jobs:
   test:
     runs-on: macos-15-intel
@@ -25,8 +29,9 @@ jobs:
           if output=$(brew audit --strict wizicer/tap/mlx-stt wizicer/tap/am 2>&1); then
             printf '%s\n' "$output"
           else
-            while IFS= read -r line; do
+            printf '%s\n' "$output"
+            printf '%s\n' "$output" | tail -n 8 | while IFS= read -r line; do
               printf '::error::%s\n' "$line"
-            done <<< "$output"
+            done
             exit 1
           fi

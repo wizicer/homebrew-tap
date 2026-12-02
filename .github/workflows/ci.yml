@@ -16,6 +16,8 @@ jobs:
         run: |
           brew ruby -e 'require "formulary"; %w[mlx-stt am].each { |name| Formulary.from_path("Formula/#{name}.rb") }; puts "formula parse: ok"'
       - name: Register checkout as a tap
-        run: brew tap wizicer/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap wizicer/tap "$GITHUB_WORKSPACE"
+          brew trust wizicer/tap
       - name: Audit formulas
         run: brew audit --strict wizicer/tap/mlx-stt wizicer/tap/am

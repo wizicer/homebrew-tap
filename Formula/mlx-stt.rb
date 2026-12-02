@@ -3,6 +3,9 @@ class MlxStt < Formula
   homepage "https://github.com/wizicer/mlx-stt"
   license "MIT"
 
+  depends_on arch: :arm64
+  depends_on macos: :sequoia
+
   on_macos do
     if MacOS.version >= :tahoe
       url "https://github.com/wizicer/mlx-stt/releases/download/v0.2.3/mlx-stt-0.2.3-macos26-arm64.tar.gz"
@@ -12,9 +15,6 @@ class MlxStt < Formula
       sha256 "4a5ffd812581617a2f0e2fce6a1f80fbaa8f7ff2032dd7aed1c222f9d2482d01"
     end
   end
-
-  depends_on arch: :arm64
-  depends_on macos: :sequoia
 
   def install
     libexec.install "mlx-stt"

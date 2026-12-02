@@ -1,17 +1,14 @@
 class Am < Formula
   desc "Synchronize workspaces and inspect coding-agent sessions across machines"
   homepage "https://github.com/wizicer/agents-management"
-  version "0.2.2"
   license "MIT"
 
   depends_on :macos
 
-  on_arm do
+  if Hardware::CPU.arm?
     url "https://github.com/wizicer/agents-management/releases/download/v0.2.2/am_darwin_arm64.tar.gz"
     sha256 "281c5bfaa9e9741dc308726e951946e66821ce3aafaf8d1d53171b4290280417"
-  end
-
-  on_intel do
+  else
     url "https://github.com/wizicer/agents-management/releases/download/v0.2.2/am_darwin_amd64.tar.gz"
     sha256 "ec16a9f322114d1f8a054afb2a3fe4349eec62de479056390304a0c3d9f7622c"
   end

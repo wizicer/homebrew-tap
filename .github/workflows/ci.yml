@@ -14,7 +14,14 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Parse formula with Homebrew Ruby
         run: |
-          brew ruby -e 'require "formulary"; %w[mlx-stt am].each { |name| Formulary.from_path("Formula/#{name}.rb") }; puts "formula parse: ok"'
+          if output=$(brew ruby -e 'require "formulary"; %w[mlx-stt am].each { |name| Formulary.from_path("Formula/#{name}.rb") }; puts "formula parse: ok"' 2>&1); then
+            printf '%s\n' "$output"
+          else
+            while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done <<< "$output"
+            exit 1
+          fi
       - name: Register checkout as a tap
         run: |
           brew tap wizicer/tap "$GITHUB_WORKSPACE"

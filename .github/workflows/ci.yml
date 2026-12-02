@@ -14,6 +14,6 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Parse formula with Homebrew Ruby
         run: |
-          brew ruby -e 'require "formulary"; Formulary.from_path("Formula/mlx-stt.rb"); puts "formula parse: ok"'
+          brew ruby -e 'require "formulary"; %w[mlx-stt am].each { |name| Formulary.from_path("Formula/#{name}.rb") }; puts "formula parse: ok"'
       - name: Audit formula
         run: brew audit --strict Formula/mlx-stt.rb

@@ -12,9 +12,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run formula helper tests
         run: python3 -m unittest discover -s tests -v
-      - name: Parse formula with Homebrew Ruby
+      - name: Register checkout as a tap
         run: |
-          if output=$(brew ruby -e 'require "formulary"; %w[mlx-stt am].each { |name| Formulary.from_path("Formula/#{name}.rb") }; puts "formula parse: ok"' 2>&1); then
+          brew tap wizicer/tap "$GITHUB_WORKSPACE"
+          if brew command trust >/dev/null 2>&1; then
+            brew trust wizicer/tap
+          fi
+      - name: Parse formulas through Homebrew CLI
+        run: brew info --json=v2 --formula wizicer/tap/mlx-stt wizicer/tap/am
+      - name: Audit formulas
+        run: |
+          if output=$(brew audit --strict wizicer/tap/mlx-stt wizicer/tap/am 2>&1); then
             printf '%s\n' "$output"
           else
             while IFS= read -r line; do
@@ -22,9 +30,3 @@ jobs:
             done <<< "$output"
             exit 1
           fi
-      - name: Register checkout as a tap
-        run: |
-          brew tap wizicer/tap "$GITHUB_WORKSPACE"
-          brew trust wizicer/tap
-      - name: Audit formulas
-        run: brew audit --strict wizicer/tap/mlx-stt wizicer/tap/am

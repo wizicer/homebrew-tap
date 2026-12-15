@@ -8,11 +8,11 @@ class MlxStt < Formula
 
   on_macos do
     if MacOS.version >= :tahoe
-      url "https://github.com/wizicer/mlx-stt/releases/download/v0.3.0/mlx-stt-0.3.0-macos26-arm64.tar.gz"
-      sha256 "617f0e8bb5aa473c97d3721e3ef3b4ecb4126475b4474ec6d16e7c8ffb419742"
+      url "https://github.com/wizicer/mlx-stt/releases/download/v0.4.0/mlx-stt-0.4.0-macos26-arm64.tar.gz"
+      sha256 "6c4893299e274bc3096215d714fb6451e056af34fb5f8e5a1834212b22d2444b"
     elsif MacOS.version == :sequoia
-      url "https://github.com/wizicer/mlx-stt/releases/download/v0.3.0/mlx-stt-0.3.0-macos15-arm64.tar.gz"
-      sha256 "eb3a46b57ac0addbb9333f92fd75b2e5e1b418a68e11fcd030d0a4f6263bb9e8"
+      url "https://github.com/wizicer/mlx-stt/releases/download/v0.4.0/mlx-stt-0.4.0-macos15-arm64.tar.gz"
+      sha256 "edcedeeba5582798e0d387b8006b10a1dc7099a15ae5d5e27dd06eaa073fd824"
     end
   end
 
